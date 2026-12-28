@@ -498,9 +498,12 @@ function excluirRegistro(i) {
 confirmarSim.addEventListener("click", () => {
     if (indiceParaExcluir === null) return;
     const registros = carregarHistorico();
+    const data = registros[indiceParaExcluir].data || hojeStr();
     registros.splice(indiceParaExcluir, 1);
     salvarHistorico(registros);
     renderizarHistorico();
+    if (typeof atualizarMediaDiaria === "function") atualizarMediaDiaria(null, data);
+    if (typeof atualizarGrafico === "function") atualizarGrafico();
     modalConfirmacao.classList.remove("aberto");
     indiceParaExcluir = null;
 });
@@ -551,6 +554,8 @@ modalSalvar.addEventListener("click", () => {
     registros[indiceSendoEditado].estado = estados[parseInt(modalSelect.value)];
     salvarHistorico(registros);
     renderizarHistorico();
+    if (typeof atualizarMediaDiaria === "function") atualizarMediaDiaria(null, registros[indiceSendoEditado].data || hojeStr());
+    if (typeof atualizarGrafico === "function") atualizarGrafico();
     modalEdicao.classList.remove("aberto");
     indiceSendoEditado = null;
 });
@@ -700,6 +705,7 @@ modalSalvar.addEventListener("click", () => {
     /* ---- eventos de arrastar (window-level para não bloquear o HTML) ---- */
 
     window.addEventListener("mousedown", (e) => {
+        if (e.target instanceof Element && e.target.closest(".broche, .modal-glass")) return;
         for (let i = particulas.length - 1; i >= 0; i--) {
             if (acertou(particulas[i], e.clientX, e.clientY)) {
                 arrastando        = particulas[i];
@@ -747,6 +753,10 @@ modalSalvar.addEventListener("click", () => {
 
         // cursor grab ao passar sobre emoji (apenas quando nada está sendo arrastado)
         if (!arrastando) {
+            if (e.target instanceof Element && e.target.closest(".broche, .modal-glass")) {
+                document.body.style.cursor = "";
+                return;
+            }
             const sobre = particulas.some(p => acertou(p, e.clientX, e.clientY));
             document.body.style.cursor = sobre ? "grab" : "";
         }
@@ -760,6 +770,7 @@ modalSalvar.addEventListener("click", () => {
 
     /* ---- touch (mobile) ---- */
     window.addEventListener("touchstart", (e) => {
+        if (e.target instanceof Element && e.target.closest(".broche, .modal-glass")) return;
         const t = e.touches[0];
         for (let i = particulas.length - 1; i >= 0; i--) {
             if (acertou(particulas[i], t.clientX, t.clientY)) {

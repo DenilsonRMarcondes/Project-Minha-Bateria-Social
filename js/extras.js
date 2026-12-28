@@ -85,7 +85,11 @@ function atualizarMediaDiaria(indice, data) {
 
     // calcular nova média baseada em todos os registros desse dia
     const registros = carregarHistorico().filter(r => r.data === data);
-    if (registros.length === 0) return;
+    if (registros.length === 0) {
+        delete semanal[data];
+        localStorage.setItem(chave, JSON.stringify(semanal));
+        return;
+    }
 
     const soma = registros.reduce((acc, r) => {
         const idx = estados.indexOf(r.estado);
@@ -289,6 +293,7 @@ function atualizarBadges() {
 
     limparSim.addEventListener("click", () => {
         localStorage.removeItem("bateria_social_historico_v2");
+        localStorage.removeItem("bateria_social_semanal");
         renderizarHistorico();
         atualizarBadges();
         atualizarGrafico();
