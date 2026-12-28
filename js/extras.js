@@ -430,6 +430,8 @@ function atualizarBadges() {
         });
     }
 
+    atualizarLegenda();
+    atualizarSelectModal();
     btnPersonalizar.addEventListener("click", abrirModal);
     btnCancelar.addEventListener("click", () => modalPersonalizar.classList.remove("aberto"));
     btnSalvar.addEventListener("click", salvar);
