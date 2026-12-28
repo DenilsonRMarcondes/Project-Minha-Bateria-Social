@@ -56,12 +56,25 @@ O medidor reflete 7 níveis de energia (personalizáveis):
 
 > Não requer servidor back-end nem instalação de dependências. Todas as bibliotecas são carregadas via CDN.
 
+## 🗄️ Banco de dados opcional
+
+O arquivo `banco.sql` cria um banco e tabelas para usuários, personalizações e registros no **MySQL 8.0.16 ou superior**. Execute-o em um servidor MySQL com permissão para criar o banco, por exemplo:
+
+```shell
+mysql -u seu_usuario -p --default-character-set=utf8mb4 -e "source banco.sql"
+```
+
+O script cria somente a estrutura: a aplicação continua usando `localStorage`, e o login continua sendo uma demonstração. Para conectar o banco, é necessário implementar um backend que autentique usuários, armazene hashes de senha com uma biblioteca apropriada (como Argon2id ou bcrypt), restrinja os dados ao usuário autenticado e forneça os valores padrão dos estados quando não houver personalização. Nunca coloque credenciais do MySQL ou lógica de autenticação no JavaScript do navegador.
+
+Os registros guardam a posição do estado para calcular a média diária e o texto exibido quando foram criados. A data e a hora são locais, sem fuso horário. Dados já existentes no `localStorage` não são migrados automaticamente; registros antigos podem não conter informações suficientes para recuperar a posição original após uma personalização.
+
 ## 💡 Estrutura do Projeto
 
 ```text
 Project-Minha-Bateria-Social/
 ├── index.html          # Estrutura HTML e lógica JS principal (inline)
 ├── login.html          # Interface demonstrativa de login
+├── banco.sql           # Esquema opcional para MySQL
 ├── favicon.svg         # Ícone do site (bateria estilo glass)
 ├── style/
 │   ├── style.css       # Estilos compartilhados (Liquid Glass, animações, temas)
