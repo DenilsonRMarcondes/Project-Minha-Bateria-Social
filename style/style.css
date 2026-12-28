@@ -74,6 +74,18 @@ body::after {
     letter-spacing: 1px;
 }
 
+.link-login {
+    display: block;
+    margin-top: 16px;
+    text-align: center;
+    color: #ffd966;
+    font-size: 0.9rem;
+}
+
+.link-login:hover { color: #fff0b3; }
+html.tema-claro .link-login { color: #6200ea; }
+html.tema-claro .link-login:hover { color: #3d0092; }
+
 /* ============================================================
    BARRA DE ESTADOS
    ============================================================ */

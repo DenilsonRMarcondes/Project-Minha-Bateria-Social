@@ -1,0 +1,120 @@
+.login-page {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px 16px;
+    color: #fff;
+}
+
+.login-page *, .login-page *::before, .login-page *::after { box-sizing: border-box; }
+
+.login-card {
+    width: min(460px, 100%);
+    padding: clamp(24px, 6vw, 40px);
+    border-radius: 24px;
+}
+
+.login-voltar {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.login-voltar:hover { color: #fff; }
+.login-header { text-align: center; }
+.login-logo { width: 76px; height: 76px; margin: 18px 0 8px; }
+.login-marca { color: #ffd966; font-size: 0.72rem; font-weight: bold; letter-spacing: 1.8px; }
+.login-header h1 { margin: 16px 0 8px; font-size: clamp(1.5rem, 5vw, 1.85rem); }
+.login-header > p:last-child { margin: 0; color: rgba(255, 255, 255, 0.7); line-height: 1.5; }
+
+.login-estados {
+    display: flex;
+    overflow: hidden;
+    margin: 26px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.login-estados span {
+    flex: 1;
+    padding: 8px 0;
+    text-align: center;
+    font-size: clamp(1rem, 4vw, 1.35rem);
+}
+
+.login-estados span:nth-child(1),
+.login-estados span:nth-child(2) { background: #ff4d4d; }
+.login-estados span:nth-child(3) { background: #ff7aa2; }
+.login-estados span:nth-child(4) { background: #ffd966; }
+.login-estados span:nth-child(5) { background: #6fdc6f; }
+.login-estados span:nth-child(6),
+.login-estados span:nth-child(7) { background: #6fd0ff; }
+
+.login-campo { margin-bottom: 18px; }
+.login-campo label { display: block; margin-bottom: 8px; font-size: 0.9rem; font-weight: bold; }
+.login-campo input {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: inherit;
+    font: inherit;
+}
+.login-campo input::placeholder { color: rgba(255, 255, 255, 0.5); }
+.login-campo input:focus-visible, .login-page a:focus-visible, .login-page button:focus-visible {
+    outline: 2px solid #ffd966;
+    outline-offset: 3px;
+}
+.login-senha { position: relative; }
+.login-senha input { padding-right: 90px; }
+.login-senha button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    color: #ffd966;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+.login-entrar {
+    width: 100%;
+    min-height: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.login-entrar:hover { background: rgba(255, 255, 255, 0.28); }
+.login-aviso { color: #ffd966; line-height: 1.5; font-size: 0.85rem; text-align: center; }
+.login-aviso:empty { display: none; }
+.login-rodape { margin: 26px 0 0; color: rgba(255, 255, 255, 0.6); text-align: center; font-size: 0.8rem; }
+
+html.tema-claro .login-page { color: #252036; }
+html.tema-claro .login-voltar, html.tema-claro .login-header > p:last-child,
+html.tema-claro .login-rodape { color: #514a60; }
+html.tema-claro .login-marca, html.tema-claro .login-senha button,
+html.tema-claro .login-aviso { color: #6200ea; }
+html.tema-claro .login-campo input { background: rgba(255, 255, 255, 0.5); border-color: rgba(0, 0, 0, 0.2); }
+html.tema-claro .login-campo input::placeholder { color: #625a6c; }
+html.tema-claro .login-entrar { background: rgba(98, 0, 234, 0.85); }
+html.tema-claro .login-entrar:hover { background: #6200ea; }
+html.tema-claro .login-campo input:focus-visible, html.tema-claro .login-page a:focus-visible,
+html.tema-claro .login-page button:focus-visible { outline-color: #6200ea; }
+
+@media (prefers-reduced-motion: reduce) {
+    .login-card { animation: none; }
+    .login-entrar { transition: none; }
+}

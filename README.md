@@ -16,6 +16,7 @@ Um projeto web interativo e visualmente intuitivo para medir e registrar o níve
 * **Limpar Histórico:** Apaga todos os registros com confirmação via modal.
 * **Gráfico Semanal:** Linha de evolução dos últimos 7 dias com média diária por estado (Chart.js).
 * **Tema Claro / Escuro:** Alternância de tema salva no localStorage.
+* **Tela de Login:** Interface demonstrativa acessível pela página principal; não realiza autenticação nem envia credenciais.
 * **Confete ao atingir "No topo":** Efeito de confete ao registrar o estado máximo (canvas-confetti).
 * **Badges de Contagem:** Contador de registros do dia por estado na legenda.
 * **Personalizar Estados e Mensagens:** Modal para editar nome, emoji e mensagem motivacional de cada estado.
@@ -60,12 +61,14 @@ O medidor reflete 7 níveis de energia (personalizáveis):
 ```text
 Project-Minha-Bateria-Social/
 ├── index.html          # Estrutura HTML e lógica JS principal (inline)
+├── login.html          # Interface demonstrativa de login
 ├── favicon.svg         # Ícone do site (bateria estilo glass)
 ├── style/
-│   └── style.css       # Todos os estilos (Liquid Glass, animações, temas)
+│   ├── style.css       # Estilos compartilhados (Liquid Glass, animações, temas)
+│   └── login.css       # Estilos da tela de login
 ├── js/
-│   └── extras.js       # Funcionalidades extras: tema, gráfico, confete,
-│                       # personalização, filtros, badges, limpar histórico
+│   ├── extras.js       # Funcionalidades extras da página principal
+│   └── login.js        # Interações da tela demonstrativa de login
 └── README.md           # Documentação do projeto (este arquivo)
 ```
 

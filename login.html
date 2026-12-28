@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar | Minha Bateria Social</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="style/style.css" rel="stylesheet">
+    <link href="style/login.css" rel="stylesheet">
+</head>
+<body class="login-page">
+    <main class="broche login-card">
+        <a class="login-voltar" href="index.html">← Voltar para a bateria</a>
+
+        <header class="login-header">
+            <img class="login-logo" src="favicon.svg" alt="">
+            <p class="login-marca">MINHA BATERIA SOCIAL</p>
+            <h1>Que bom ter você aqui!</h1>
+            <p>Entre para acompanhar sua energia, no seu tempo. ⚡</p>
+        </header>
+
+        <div class="login-estados" aria-hidden="true">
+            <span>😞</span><span>🙁</span><span>😕</span><span>😐</span><span>🙂</span><span>😊</span><span>😁</span>
+        </div>
+
+        <form id="form-login">
+            <div class="login-campo">
+                <label for="email">E-mail</label>
+                <input id="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+            </div>
+            <div class="login-campo">
+                <label for="senha">Senha</label>
+                <div class="login-senha">
+                    <input id="senha" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>
+                    <button id="mostrar-senha" type="button" aria-controls="senha" aria-pressed="false">Mostrar</button>
+                </div>
+            </div>
+            <button class="login-entrar" type="submit">⚡ Entrar</button>
+            <p class="login-aviso" id="login-aviso" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="login-rodape">Uma pausa para você e sua energia. 💜</p>
+    </main>
+    <script src="js/login.js"></script>
+</body>
+</html>
